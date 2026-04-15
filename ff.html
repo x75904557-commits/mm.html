@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ULTIMATE HUB - FREE TOOLS</title>
+    <style>
+        @keyframes rgb-shadow {
+            0% { box-shadow: 0 0 15px #ff0000; }
+            50% { box-shadow: 0 0 15px #00ff00; }
+            100% { box-shadow: 0 0 15px #0000ff; }
+        }
+        body { background: #000; color: #fff; font-family: 'Segoe UI', sans-serif; text-align: center; margin: 0; padding: 20px; }
+        h1 { color: #0f0; text-shadow: 0 0 10px #0f0; font-size: 2.5rem; }
+        .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: auto; }
+        .card { background: #0a0a0a; border: 1px solid #333; padding: 20px; border-radius: 15px; transition: 0.3s; animation: rgb-shadow 5s infinite; }
+        textarea { width: 100%; height: 80px; background: #111; color: #0f0; border: 1px solid #0f0; padding: 10px; border-radius: 8px; box-sizing: border-box; }
+        .btn-green { background: #0f0; color: #000; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; width: 100%; }
+        .btn-green:hover { background: #0a0; }
+        .result { background: #111; padding: 15px; border-radius: 8px; margin: 10px 0; min-height: 20px; word-break: break-all; color: #0f0; border-left: 4px solid #0f0; }
+    </style>
+</head>
+<body>
+
+    <h1>مركز الأدوات الذكية 🛠️</h1>
+    <p>أدوات سريعة وسهلة الاستخدام</p>
+
+    <div class="container">
+        <div class="card">
+            <h3>فحص عنوان الـ IP 🌍</h3>
+            <div class="result" id="ip-result">لم يتم الفحص بعد</div>
+            <button class="btn-green" onclick="getIP()">اضغط لمعرفة عنوانك</button>
+        </div>
+
+        <div class="card">
+            <h3>تشفير النصوص (Base64) 🔒</h3>
+            <textarea id="text-input" placeholder="اكتب النص اللي عايز تشفره هنا..."></textarea>
+            <div class="result" id="crypto-result">النتيجة هتظهر هنا</div>
+            <button class="btn-green" onclick="encryptText()">تشفير النص</button>
+        </div>
+    </div>
+
+    <script>
+        // وظيفة سحب الـ IP
+        function getIP() {
+            document.getElementById('ip-result').innerText = "جاري الفحص...";
+            fetch('https://api.ipify.org?format=json')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('ip-result').innerText = "عنوانك هو: " + data.ip;
+            }).catch(err => {
+                document.getElementById('ip-result').innerText = "فشل الاتصال";
+            });
+        }
+
+        // وظيفة التشفير
+        function encryptText() {
+            let text = document.getElementById('text-input').value;
+            if(text) {
+                // btoa دي وظيفة تشفير قياسية
+                let encoded = btoa(unescape(encodeURIComponent(text)));
+                document.getElementById('crypto-result').innerText = encoded;
+            } else {
+                alert("اكتب النص الأول عشان أشفرلك الدنيا!");
+            }
+        }
+    </script>
+</body>
+</html>
